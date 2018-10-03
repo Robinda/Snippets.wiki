@@ -4,21 +4,28 @@ Ajouter un repo distant :
 `git remote add origin https://github.com/Robinda/Snippets.git`
 
 ### Ajouter au repo distant :
-1. Vérifier le status du repo (savoir s'il y a des fichiers à commiter, si le repo _local_ est bien synchro le _remote_, etc.) : 
+1. Obtenir un status sur l'état du versioning (résumé des fichiers qui sont en _staging_ et des fichiers non suivis) : 
 
    `git status`
 
-2. Ajouter un dossier/fichier pour pouvoir le push sur le remote :
+2. Staging (ajout des dossiers/fichiers à suivre lors du prochain commit) :
 
-   `git add MonDossier` (pour un dossier parent)
+   `git add <MonDossier>` (_stage_ de tous les fichiers contenus dans ce dossier)
 
-   OU
+   `git add <MonDossier/mon_fichier.java>` (_stage_ d'un fichier spécifique)
 
-   `git add MonDossier/mon_fichier.java` (pour un fichier spécifique)
+   `git add *.java` (_stage_ tous les fichier finissant par .java)
+   
+   `git add --all` (_stage_ tous les fichiers, même les ajouts et les suppressions)
 
 3. Commiter :
 
-   `git commit path/vers/le/fichier/mon_fichier.java -m '{your_message}'`
+   `git commit` (ouvre un éditeur pour insérer le message du commit)
+
+   `git commit -m "Message pour le commit"` (message inclus)
+
+   `git commit <path/vers/le/fichier/mon_fichier.java> -m '{message_du_commit}'` (commit spécifique pour un fichier)
+
 
 4. Pusher le tout sur le remote :
 
