@@ -30,3 +30,27 @@ Ajouter un repo distant :
 4. Pusher le tout sur le remote :
 
    `git push -u origin master `
+
+
+
+
+***
+
+### Autres commandes : 
+
+- Mettre à jour le dépôt local
+
+  `git pull`
+
+- Mettre à jour le dépôt local d'une branch spécifique
+
+  `git pull origin MA_BRANCH`
+
+- Envoyer ses commits vers le dépôt distant : 
+
+  `git push`
+
+- Envoyer ses commits vers le dépôt distant sur une branch spécifique
+
+  `git push origin MA_BRANCH`
+
