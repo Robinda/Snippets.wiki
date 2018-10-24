@@ -10,6 +10,8 @@
 
 - How to use fragments : 
 
+  https://guides.codepath.com/android/creating-and-using-fragments
+
   http://www.zoftino.com/android-fragments-tutorial
 
 - Circular ImageView :
