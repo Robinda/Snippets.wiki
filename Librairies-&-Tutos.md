@@ -1,4 +1,10 @@
-- RecyclerView: dynamically load more items when scroll to end with bottom ProgressBar (see [Snippets](https://github.com/Robinda/Snippets/tree/master/RecyclerView%20(avec%20LoadMore))) : 
+### Fonctionnel
+
+- Basic RecyclerView (for list or grid) : 
+  
+  See [Snippets](https://github.com/Robinda/Snippets/tree/master/RecyclerView%20(list%2C%20grid))
+
+- RecyclerView : dynamically load more items when scroll to end with bottom ProgressBar (see [Snippets](https://github.com/Robinda/Snippets/tree/master/RecyclerView%20(avec%20LoadMore))) : 
   
   http://www.androidlearningtutorials.com/blog_details.php?article_id=12
   
@@ -8,25 +14,39 @@
 
   https://www.journaldev.com/15035/recyclerview-android-dividers-contextual-toolbar
 
-- How to use fragments : 
+- Fragments & communication with Activity (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Fragment)) : 
 
   https://guides.codepath.com/android/creating-and-using-fragments
 
   http://www.zoftino.com/android-fragments-tutorial
 
+  http://www.vogella.com/tutorials/AndroidFragments/article.html#defining-and-using-fragments
+
+  http://mobiledevhub.com/2017/11/28/android-fundamentals-communication-between-fragment-and-activity/
+
+- Bottom Sheet Fragment :
+
+  https://www.androidhive.info/2017/12/android-working-with-bottom-sheet/ 
+
+***
+
+### Design
+
 - Circular ImageView :
 
   https://github.com/lopspower/CircularImageView
+
+- Blur Image : 
+
+  https://android-arsenal.com/details/1/4735
+
+  https://android-arsenal.com/details/1/6505
 
 - Custom Fonts :
 
   https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml#java
 
   https://segunfamisa.com/posts/custom-fonts-with-android-support-library
-
-- Bottom Sheet Fragment :
-
-  https://www.androidhive.info/2017/12/android-working-with-bottom-sheet/ 
 
 - ToolBar / ActionBar : set & customize : 
 
