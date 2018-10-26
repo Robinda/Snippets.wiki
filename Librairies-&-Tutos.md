@@ -48,6 +48,6 @@
 
   https://segunfamisa.com/posts/custom-fonts-with-android-support-library
 
-- ToolBar / ActionBar : set & customize : 
+- ToolBar / ActionBar : set & customize (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Toolbar%20(set%20and%20style))) : 
 
   https://guides.codepath.com/android/using-the-app-toolbar
