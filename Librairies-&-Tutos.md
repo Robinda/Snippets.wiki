@@ -14,11 +14,7 @@
   
   http://www.devexchanges.info/2017/02/android-recyclerview-dynamically-load.html
 
-- Contextual Action Bar : make items in list/grid selectable with ActionMode (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Contextual%20Action%20Bar%20(RecyclerView))) : 
-
-  https://www.journaldev.com/15035/recyclerview-android-dividers-contextual-toolbar
-
-- Fragments & communication with Activity (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Fragment)) : 
+- Generic fragments & communication with Activity (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Fragment)) : 
 
   https://guides.codepath.com/android/creating-and-using-fragments
 
@@ -28,9 +24,19 @@
 
   http://mobiledevhub.com/2017/11/28/android-fundamentals-communication-between-fragment-and-activity/
 
+- Custom Dialog Box (DialogFragment) (See [Snippets](https://github.com/Robinda/Snippets/tree/master/Dialog%20Box%20(DialogFragment))): 
+
+  https://www.codexpedia.com/android/android-dialogfragment-example/
+
+  https://stacktips.com/tutorials/android/android-dialog-fragment-example
+
 - Bottom Sheet Fragment :
 
   https://www.androidhive.info/2017/12/android-working-with-bottom-sheet/ 
+
+- Contextual Action Bar : make items in list/grid selectable with ActionMode (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Contextual%20Action%20Bar%20(RecyclerView))) : 
+
+  https://www.journaldev.com/15035/recyclerview-android-dividers-contextual-toolbar
 
 ***
 
