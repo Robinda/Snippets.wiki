@@ -4,6 +4,10 @@
   
   See [Snippets](https://github.com/Robinda/Snippets/tree/master/RecyclerView%20(list%2C%20grid))
 
+- RecyclerView with multiple item types : 
+  
+  See [Snippets](https://github.com/Robinda/Snippets/tree/master/RecyclerView%20(multiple%20item%20types))
+
 - RecyclerView : dynamically load more items when scroll to end with bottom ProgressBar (see [Snippets](https://github.com/Robinda/Snippets/tree/master/RecyclerView%20(avec%20LoadMore))) : 
   
   http://www.androidlearningtutorials.com/blog_details.php?article_id=12
