@@ -62,6 +62,6 @@
 
   https://guides.codepath.com/android/using-the-app-toolbar
 
-- Visual effects on item click (RippleEffect / Selector) : 
+- Visual effects on item click (RippleEffect & Selector) : 
 
   [See wiki](https://github.com/Robinda/Snippets/wiki/Tuto-:-Selector-&-RippleEffect)
