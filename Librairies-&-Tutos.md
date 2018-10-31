@@ -61,3 +61,7 @@
 - ToolBar / ActionBar : set & customize (see [Snippets](https://github.com/Robinda/Snippets/tree/master/Toolbar%20(set%20and%20style))) : 
 
   https://guides.codepath.com/android/using-the-app-toolbar
+
+- Effets sur les items d'une liste au clic (RippleEffect ou Selector) : 
+
+  [See wiki](https://github.com/Robinda/Snippets/wiki/Tuto-:-Selector-&-RippleEffect)
