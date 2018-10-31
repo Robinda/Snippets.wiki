@@ -1,4 +1,158 @@
-### Effets sur les items d'une liste au clic et focus (Selector ou RippleEffect)
+# Effets sur les items d'une liste au clic (RippleEffect ou Selector)
 
-Avec le Ripple Effect :
-Note : Ne fonctionne qu'a partir de l'API 21 (Android 5.0 Lollipop) ! Pour les API antérieures, on peut seulement utiliser des Selectors (voir plus bas)
+## Avec le Ripple Effect : 
+
+**Note** : Le RippleEffect n'est disponible que pour les device avec l'API 21+ (Android 5.0 Lollipop).
+
+Pour ceux possédant une API <21, le clic sur un item d'un RecyclerView modifie seulement sa couleur de fond (pas de ripple effect). 
+Il convient donc d'utiliser obligatoirement des `Selectors` (voir plus bas), ou bien de faire appel à des [librairies customs](https://stackoverflow.com/a/26604471/3681880).
+
+En résumé : 
+Dans mon appli, si la `targetSdkVersion` est `28` (Android 9) et la `minSdkVersion` est : 
+- `21+` : je peux utiliser un RippleEffect et/ou un Selector sur n'importe quel row (tous les devices seront compatibles)
+- `<21` : je peux utiliser uniquement des RippleEffect pour les devices à partir de 21+ et obligatoirement des Selectors pour ceux <21, et je devrai créer un sous-dossier `drawable/V21`
+
+### Ripple Effect basique (par défaut) 
+
+La solution la plus simple est simplement d'ajouter une de ces 2 lignes dans le background de l'élément racine du `row.xml` : 
+- `android:background="?android:attr/selectableItemBackground"`
+- `android:background="?attr/selectableItemBackground"`
+
+Ainsi que les attributs `clickable` and `focusable` : 
+
+      android:clickable="true"  
+      android:focusable="true"  
+
+Élément racine final de `row.xml` : 
+
+    <?xml version="1.0" encoding="utf-8"?>  
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"  
+      android:layout_width="match_parent"  
+      android:layout_height="wrap_content"  
+      android:padding="6dip"  
+      android:clickable="true"  
+      android:focusable="true"  
+      android:background="?android:attr/selectableItemBackground">
+
+### Ripple Effect personnalisé
+
+#### Pour les devices avec API <21 : Pas disponible, voir section `Selectors`
+#### Pour les devices avec API 21+ : 
+
+**Note :** Si la `minSdkVersion` de l'appli est <21, il faut veiller à créer au préalable un sous-dossier V21 dans le dossier `drawable` pour que les devices compatibles (avec API 21+) utilisent ce fichier, et ceux incompatibles (avec API <21)  utilisent celui dans le `drawable` général avec un Selector (voir suite).
+Si la `minSdkVersion` est 21+, il est inutile de créer un sous-dossier (tous les devices sont compatibles).
+
+Clic droit sur le dossier `res/drawable` et choisir **New > Drawable resource file**. 
+Renommer en _custom_ripple.xml_, cliquer sur OK et coller le code suivant : 
+
+_custom_ripple.xml_
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/colorAccent">
+
+    <item
+        android:id="@android:id/mask"
+        android:drawable="@android:color/white" />
+</ripple>
+```
+
+Le `mask` confine le ripple effect à seulement le layout du `row`. 
+La couleur du mask semble importer peu, ici on utilise simplement un opaque `white`.
+
+Pour que les devices avec une API <21 bénéficient également d'un effet au clic, on va crée un `Selector` du même nom mais celui-ci sera à placer dans le dossier `drawable` général (pas `/V21`) : 
+
+_custom_ripple.xml_
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="false" android:state_selected="true">
+        <shape>
+            <solid android:color="@color/lightPrimaryColor" />
+        </shape>
+    </item>
+
+    <item android:state_selected="false">
+        <shape>
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>
+```
+
+
+### Définir en tant que background
+
+Dans l'élément racine du layout du `row`, on va définir le `background` avec le _custom_ripple.xml_ créé : 
+
+`android:background="@drawable/custom_ripple"`
+
+Avec notre exemple précédent, cela donne : 
+
+```
+<?xml version="1.0" encoding="utf-8"?>  
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"  
+  android:layout_width="match_parent"  
+  android:layout_height="wrap_content"  
+  android:padding="6dip"  
+  android:clickable="true"  
+  android:focusable="true"  
+  android:background="@drawable/custom_ripple">
+```
+
+
+***
+
+
+## Avec un Selector classique :
+
+Utilisé pour mettre en surbrillance (`selected` & `pressed`) une ligne de la liste à l'aide de `Selector`.
+
+Convient à toutes les versions d'Android, peut être utilisé sur des API <21 et 21+.
+
+
+### Création du `Selector` : 
+
+Clic droit sur le dossier `res/drawable` et choisir **New > Drawable resource file**. Renommer en _custom_selector.xml_, cliquer sur OK et coller le code suivant :
+
+_custom_selector.xml_
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="false" android:state_selected="true">
+        <shape>
+            <solid android:color="@color/lightPrimaryColor" />
+        </shape>
+    </item>
+
+    <item android:state_selected="false">
+        <shape>
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>
+```
+
+### Définir en tant que background
+
+Dans l'élément racine du layout du `row`, on va définir le `background` avec le _custom_selector.xml_ créé : 
+
+`android:background="@drawable/custom_selector"`
+
+Avec notre exemple précédent, cela donne : 
+
+```
+<?xml version="1.0" encoding="utf-8"?>  
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"  
+  android:layout_width="match_parent"  
+  android:layout_height="wrap_content"  
+  android:padding="6dip"  
+  android:clickable="true"  
+  android:focusable="true"  
+  android:background="@drawable/custom_selector">
+```
+
+
