@@ -74,29 +74,27 @@ _custom_ripple.xml_
 </ripple>
 ```
 
-Le `mask` confine le ripple effect à seulement le layout du `row`. 
-La couleur du mask semble importer peu, ici on utilise simplement un opaque `white`.
+Si on définit un `mask`, le Ripple Effect va être dessiné contre ce masque opaque, sinon directement sur le layout du row.
+Voir la [doc Android](https://developer.android.com/reference/android/graphics/drawable/RippleDrawable)
 
 Pour que les devices avec une API <21 bénéficient également d'un effet au clic, on va crée un `Selector` du même nom mais celui-ci sera à placer dans le dossier `drawable` général (pas `/V21`) : 
 
 _custom_ripple.xml_
 
 ```
-<?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="false" android:state_selected="true">
-        <shape>
-            <solid android:color="@color/lightPrimaryColor" />
-        </shape>
-    </item>
-
-    <item android:state_selected="false">
-        <shape>
-            <solid android:color="@android:color/transparent" />
-        </shape>
-    </item>
+<?xml version="1.0" encoding="utf-8"?>  
+<selector xmlns:android="http://schemas.android.com/apk/res/android">  
+    <item android:state_pressed="true" android:drawable="@color/colorAccent" />  
+    <item android:state_pressed="false" android:state_selected="true" android:drawable="@color/blue" />  
+    <item android:drawable="@color/white" />  
 </selector>
 ```
+
+- `<item android:state_pressed="true" android:drawable="@color/colorAccent" />` : couleur de la ligne lorsqu'on clic dessus
+
+- `<item android:state_pressed="false" android:state_selected="true" android:drawable="@color/blue" />` : couleur de la ligne lorsqu'elle est sélectionnée
+
+- `<item android:drawable="@color/white" />` : couleur de la ligne dans son état normal
 
 
 ### Définir en tant que background
@@ -136,19 +134,11 @@ Clic droit sur le dossier `res/drawable` et choisir **New > Drawable resource fi
 _custom_selector.xml_
 
 ```
-<?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="false" android:state_selected="true">
-        <shape>
-            <solid android:color="@color/lightPrimaryColor" />
-        </shape>
-    </item>
-
-    <item android:state_selected="false">
-        <shape>
-            <solid android:color="@android:color/transparent" />
-        </shape>
-    </item>
+<?xml version="1.0" encoding="utf-8"?>  
+<selector xmlns:android="http://schemas.android.com/apk/res/android">  
+    <item android:state_pressed="true" android:drawable="@color/colorAccent" />  
+    <item android:state_pressed="false" android:state_selected="true" android:drawable="@color/blue" />  
+    <item android:drawable="@color/white" />  
 </selector>
 ```
 
