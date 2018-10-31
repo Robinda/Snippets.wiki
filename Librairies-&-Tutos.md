@@ -62,6 +62,6 @@
 
   https://guides.codepath.com/android/using-the-app-toolbar
 
-- Effets sur les items d'une liste au clic (RippleEffect ou Selector) : 
+- Visual effects on item click (RippleEffect / Selector) : 
 
   [See wiki](https://github.com/Robinda/Snippets/wiki/Tuto-:-Selector-&-RippleEffect)
