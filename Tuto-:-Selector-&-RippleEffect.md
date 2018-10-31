@@ -34,6 +34,20 @@ Ainsi que les attributs `clickable` and `focusable` :
       android:focusable="true"  
       android:background="?android:attr/selectableItemBackground">
 
+Pour modifier la couleur par défaut, du RippleEffect (ici gris), il faut ajouter `colorControlHighlight` dans le fichier `values/styles.xml` : 
+
+```
+<resources>
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorControlHighlight">@color/colorPrimaryDark</item>
+    </style>
+</resources>
+```
+
 ### Ripple Effect personnalisé
 
 ![](https://i.stack.imgur.com/s7u4Y.gif)
