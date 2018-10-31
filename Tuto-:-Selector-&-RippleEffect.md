@@ -74,7 +74,7 @@ _custom_ripple.xml_
 </ripple>
 ```
 
-Si on définit un `mask`, le Ripple Effect va être dessiné contre ce masque opaque, sinon directement sur le layout du row (voir la [doc Android](https://developer.android.com/reference/android/graphics/drawable/RippleDrawable)).
+Si on définit un `mask`, le Ripple Effect va être dessiné sur la surface de ce masque opaque, sinon directement sur le layout du row (voir [exemple](http://michaelevans.org/blog/2015/05/07/android-ripples-with-rounded-corners)).
 
 Si nécessaire, pour que les devices avec une API <21 bénéficient également d'un effet au clic, on va crée un `Selector` du même nom mais celui-ci sera à placer dans le dossier `drawable` général (pas `/V21`) : 
 
