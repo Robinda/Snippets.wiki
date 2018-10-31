@@ -74,10 +74,9 @@ _custom_ripple.xml_
 </ripple>
 ```
 
-Si on définit un `mask`, le Ripple Effect va être dessiné contre ce masque opaque, sinon directement sur le layout du row.
-Voir la [doc Android](https://developer.android.com/reference/android/graphics/drawable/RippleDrawable)
+Si on définit un `mask`, le Ripple Effect va être dessiné contre ce masque opaque, sinon directement sur le layout du row (voir la [doc Android](https://developer.android.com/reference/android/graphics/drawable/RippleDrawable)).
 
-Pour que les devices avec une API <21 bénéficient également d'un effet au clic, on va crée un `Selector` du même nom mais celui-ci sera à placer dans le dossier `drawable` général (pas `/V21`) : 
+Si nécessaire, pour que les devices avec une API <21 bénéficient également d'un effet au clic, on va crée un `Selector` du même nom mais celui-ci sera à placer dans le dossier `drawable` général (pas `/V21`) : 
 
 _custom_ripple.xml_
 
@@ -170,4 +169,7 @@ http://blog.nkdroidsolutions.com/android-ripple-effect-example-code/
 https://stackoverflow.com/questions/30931889/adding-ripple-effect-to-recyclerview-item
 
 https://stackoverflow.com/questions/39138315/how-to-highlight-selected-item-in-recyclerview
+
+https://developer.android.com/reference/android/graphics/drawable/RippleDrawable
+
 
