@@ -9,8 +9,8 @@ Il convient donc d'utiliser obligatoirement des `Selectors` (voir plus bas), ou 
 
 En résumé : 
 Dans mon appli, si la `targetSdkVersion` est `28` (Android 9) et la `minSdkVersion` est : 
-- `21+` : je peux utiliser un RippleEffect et/ou un Selector sur n'importe quel row (tous les devices seront compatibles)
-- `<21` : je peux utiliser uniquement des RippleEffect pour les devices à partir de 21+ et obligatoirement des Selectors pour ceux <21, et je devrai créer un sous-dossier `drawable/V21`
+- `21+` : je peux utiliser un `background` avec un RippleEffect sur n'importe quel row (tous les devices seront compatibles), ou bien avec un `Selector` classique si préféré.
+- `<21` : je peux utiliser uniquement un `background` avec un RippleEffect pour les devices à partir de 21+ et obligatoirement avec un `Selector` pour ceux <21. Je vais donc devoir créer 1 fichier _custom_ripple.xml_ avec un `Selector` pour les versions <21 (à mettre dans le dossier `drawable`) et 1 fichier du même nom _custom_ripple.xml_ avec `RippleEffect` que je devrai mettre dans un sous-dossier `drawable/V21`.
 
 ### Ripple Effect basique (par défaut) 
 
@@ -35,6 +35,8 @@ Ainsi que les attributs `clickable` and `focusable` :
       android:background="?android:attr/selectableItemBackground">
 
 ### Ripple Effect personnalisé
+
+![](https://i.stack.imgur.com/s7u4Y.gif)
 
 #### Pour les devices avec API <21 : Pas disponible, voir section `Selectors`
 #### Pour les devices avec API 21+ : 
@@ -155,4 +157,13 @@ Avec notre exemple précédent, cela donne :
   android:background="@drawable/custom_selector">
 ```
 
+
+***
+Sources : 
+
+http://blog.nkdroidsolutions.com/android-ripple-effect-example-code/
+
+https://stackoverflow.com/questions/30931889/adding-ripple-effect-to-recyclerview-item
+
+https://stackoverflow.com/questions/39138315/how-to-highlight-selected-item-in-recyclerview
 
